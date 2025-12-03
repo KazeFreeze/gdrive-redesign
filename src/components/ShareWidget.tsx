@@ -145,14 +145,14 @@ export default function ShareWidget() {
                 variant="body1"
                 sx={{ fontWeight: 600, lineHeight: 1.2 }}
               >
-                Yya Antiporda (you)
+                Bernard Tapiru (you)
               </Typography>
               <Typography
                 variant="body2"
                 color="text.secondary"
                 sx={{ lineHeight: 1.2 }}
               >
-                yya.antiporda@gmail.com
+                bernard@gmail.com
               </Typography>
             </Box>
             <Typography
