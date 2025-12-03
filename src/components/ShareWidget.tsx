@@ -103,7 +103,7 @@ export default function ShareWidget() {
           }}
         >
           <Typography variant="h6" sx={{ fontSize: "1.2rem", fontWeight: 400 }}>
-            Share "Untitled document"
+            Share "secret document"
           </Typography>
           <Box>
             <IconButton size="small">
