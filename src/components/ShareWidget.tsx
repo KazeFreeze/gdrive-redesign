@@ -1,33 +1,34 @@
 "use client";
 
-import { useState } from "react";
 import {
+  ArrowDropDown as ArrowDropDownIcon,
+  HelpOutline as HelpIcon,
+  Link as LinkIcon,
+  LockOutlined as LockOutlinedIcon,
+  Public as PublicIcon,
+  Settings as SettingsIcon,
+  WarningAmber as WarningAmberIcon,
+} from "@mui/icons-material";
+import {
+  Avatar,
   Box,
   Button,
-  Avatar,
-  Typography,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
   IconButton,
   MenuItem,
-  Select,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  Snackbar,
   Paper,
+  Select,
+  Snackbar,
   TextField,
+  Typography,
 } from "@mui/material";
-import {
-  HelpOutline as HelpIcon,
-  Settings as SettingsIcon,
-  Link as LinkIcon,
-  Lock as LockIcon,
-  Public as PublicIcon,
-  ArrowDropDown as ArrowDropDownIcon,
-} from "@mui/icons-material";
+import { useState } from "react";
 
 export default function ShareWidget() {
-  const [accessLevel, setAccessLevel] = useState("restricted"); // 'restricted' | 'public'
+  const [accessLevel, setAccessLevel] = useState("restricted");
   const [showWarning, setShowWarning] = useState(false);
   const [toastOpen, setToastOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState("");
@@ -59,20 +60,41 @@ export default function ShareWidget() {
     performCopy("Link copied (Restricted)");
   };
 
+  const rowHoverStyle = {
+    display: "flex",
+    alignItems: "center",
+    gap: 2,
+    p: 1,
+    borderRadius: 4,
+    transition: "background-color 0.1s",
+    cursor: "pointer",
+    "&:hover": {
+      bgcolor: "#f1f3f4",
+    },
+  };
+
+  // Base style for the rounded pill buttons
+  const pillBtnStyle = {
+    borderRadius: 50,
+    textTransform: "none",
+    fontWeight: 600,
+    px: 3,
+    py: 1,
+    boxShadow: "none",
+  };
+
   return (
     <>
-      {/* --- Main Share Modal Card --- */}
       <Paper
         elevation={3}
         sx={{
           width: "100%",
           maxWidth: 550,
-          borderRadius: 2,
+          borderRadius: 3,
           overflow: "hidden",
           p: 0,
         }}
       >
-        {/* Header */}
         <Box
           sx={{
             p: 2,
@@ -81,7 +103,7 @@ export default function ShareWidget() {
             justifyContent: "space-between",
           }}
         >
-          <Typography variant="h6" sx={{ fontSize: "1.1rem", fontWeight: 500 }}>
+          <Typography variant="h6" sx={{ fontSize: "1.2rem", fontWeight: 400 }}>
             Share "Untitled document"
           </Typography>
           <Box>
@@ -94,58 +116,70 @@ export default function ShareWidget() {
           </Box>
         </Box>
 
-        {/* Input Area */}
         <Box sx={{ px: 2, pb: 2 }}>
           <TextField
             fullWidth
             placeholder="Add people, groups, and calendar events"
             variant="outlined"
             size="small"
-            sx={{
-              "& .MuiOutlinedInput-root": { borderRadius: 1 },
-            }}
+            sx={{ "& .MuiOutlinedInput-root": { borderRadius: 1 } }}
           />
         </Box>
 
-        {/* People List (Owner) */}
         <Box sx={{ px: 2, py: 1 }}>
-          <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 1 }}>
+          <Typography
+            variant="subtitle1"
+            color="text.primary"
+            sx={{ mb: 1, fontWeight: 600 }}
+          >
             People with access
           </Typography>
-          <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+
+          <Box sx={rowHoverStyle}>
             <Avatar
-              sx={{ bgcolor: "purple", width: 32, height: 32, fontSize: 14 }}
+              sx={{ bgcolor: "purple", width: 40, height: 40, fontSize: 16 }}
             >
               YA
             </Avatar>
-            <Box>
-              <Typography variant="body2" sx={{ fontWeight: 600 }}>
+            <Box sx={{ display: "flex", flexDirection: "column" }}>
+              <Typography
+                variant="body1"
+                sx={{ fontWeight: 600, lineHeight: 1.2 }}
+              >
                 Yya Antiporda (you)
               </Typography>
-              <Typography variant="caption" color="text.secondary">
+              <Typography
+                variant="body2"
+                color="text.secondary"
+                sx={{ lineHeight: 1.2 }}
+              >
                 yya.antiporda@gmail.com
               </Typography>
             </Box>
             <Typography
-              variant="caption"
-              sx={{ ml: "auto", color: "text.secondary" }}
+              variant="body2"
+              sx={{ ml: "auto", color: "text.secondary", fontSize: "0.9rem" }}
             >
               Owner
             </Typography>
           </Box>
         </Box>
 
-        {/* General Access Section */}
         <Box sx={{ px: 2, py: 2 }}>
-          <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 1 }}>
+          <Typography
+            variant="subtitle1"
+            color="text.primary"
+            sx={{ mb: 1, fontWeight: 600 }}
+          >
             General access
           </Typography>
-          <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+
+          <Box sx={rowHoverStyle}>
             <Avatar
-              sx={{ bgcolor: "#eee", color: "#555", width: 32, height: 32 }}
+              sx={{ bgcolor: "#eee", color: "#555", width: 40, height: 40 }}
             >
               {accessLevel === "restricted" ? (
-                <LockIcon fontSize="small" />
+                <LockOutlinedIcon fontSize="small" />
               ) : (
                 <PublicIcon fontSize="small" />
               )}
@@ -158,15 +192,20 @@ export default function ShareWidget() {
                 variant="standard"
                 disableUnderline
                 IconComponent={ArrowDropDownIcon}
-                sx={{ fontWeight: 500, fontSize: "0.9rem" }}
+                sx={{
+                  fontWeight: 500,
+                  fontSize: "0.95rem",
+                  "& .MuiSelect-select": { py: 0 },
+                }}
               >
                 <MenuItem value="restricted">Restricted</MenuItem>
                 <MenuItem value="public">Anyone with the link</MenuItem>
               </Select>
               <Typography
-                variant="caption"
+                variant="body2"
                 display="block"
                 color="text.secondary"
+                sx={{ mt: 0.5 }}
               >
                 {accessLevel === "restricted"
                   ? "Only people with access can open with the link"
@@ -176,7 +215,7 @@ export default function ShareWidget() {
           </Box>
         </Box>
 
-        {/* Footer Actions */}
+        {/* Parent Widget Footer Buttons */}
         <Box
           sx={{
             p: 2,
@@ -187,13 +226,13 @@ export default function ShareWidget() {
         >
           <Button
             variant="outlined"
-            startIcon={<LinkIcon />}
+            startIcon={
+              accessLevel === "restricted" ? <WarningAmberIcon /> : <LinkIcon />
+            }
             onClick={handleCopyLink}
             sx={{
-              borderRadius: 5,
-              textTransform: "none",
-              fontWeight: 600,
-              borderColor: "#747775",
+              ...pillBtnStyle,
+              border: "1px solid #747775",
               color: "#0b57d0",
             }}
           >
@@ -203,9 +242,7 @@ export default function ShareWidget() {
             variant="contained"
             disableElevation
             sx={{
-              borderRadius: 5,
-              textTransform: "none",
-              fontWeight: 600,
+              ...pillBtnStyle,
               bgcolor: "#0b57d0",
             }}
           >
@@ -214,47 +251,63 @@ export default function ShareWidget() {
         </Box>
       </Paper>
 
-      {/* --- Intervention Modal --- */}
-      <Dialog open={showWarning} onClose={() => setShowWarning(false)}>
-        <DialogTitle sx={{ fontWeight: 600 }}>
+      {/* --- Updated Warning Modal --- */}
+      <Dialog
+        open={showWarning}
+        onClose={() => setShowWarning(false)}
+        PaperProps={{
+          sx: {
+            borderRadius: 7, // Highly rounded corners like the image
+            maxWidth: 500,
+            bgcolor: "#eff3f8", // Specific light blue-gray background
+            p: 1,
+          },
+        }}
+      >
+        <DialogTitle
+          sx={{ fontSize: "1.5rem", fontWeight: 400, color: "#1f1f1f", pb: 1 }}
+        >
           Turn on link sharing?
         </DialogTitle>
-        <DialogContent>
-          <Typography variant="body2" color="text.secondary">
-            This link is currently <b>Restricted</b>. If you send it now, people
-            won't be able to open it.
-          </Typography>
-          <Box
-            sx={{
-              mt: 2,
-              p: 2,
-              bgcolor: "#f5f5f5",
-              borderRadius: 2,
-              display: "flex",
-              alignItems: "center",
-              gap: 2,
-            }}
+        <DialogContent sx={{ pb: 1 }}>
+          <Typography
+            variant="body1"
+            sx={{ color: "#444746", fontSize: "1rem", lineHeight: 1.5 }}
           >
-            <PublicIcon color="action" />
-            <Typography variant="body2">
-              Change to <b>"Anyone with the link"</b> so they can view?
-            </Typography>
-          </Box>
+            This link is currently Restricted. Everyone who tries to open this
+            link will lose access unless this item is shared directly with them.
+          </Typography>
         </DialogContent>
-        <DialogActions sx={{ p: 3 }}>
+        <DialogActions sx={{ p: 2, gap: 1 }}>
+          {/* Cancel Style Button */}
           <Button
             onClick={handleIgnoreAndCopy}
-            sx={{ color: "text.secondary" }}
+            sx={{
+              ...pillBtnStyle,
+              bgcolor: "#e3e3e3", // Light gray fill
+              color: "#1f1f1f", // Dark text
+              "&:hover": { bgcolor: "#dcdcdc" },
+            }}
           >
             No, copy anyway
           </Button>
-          <Button onClick={handleFixAndCopy} variant="contained" autoFocus>
+          {/* Action Style Button */}
+          <Button
+            onClick={handleFixAndCopy}
+            variant="contained"
+            disableElevation
+            autoFocus
+            sx={{
+              ...pillBtnStyle,
+              bgcolor: "#0b57d0", // Google Blue
+              color: "#ffffff",
+            }}
+          >
             Yes, update & copy
           </Button>
         </DialogActions>
       </Dialog>
 
-      {/* Toast Notification */}
       <Snackbar
         open={toastOpen}
         autoHideDuration={3000}
