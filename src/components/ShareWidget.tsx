@@ -43,7 +43,7 @@ export default function ShareWidget() {
 
   const performCopy = (msg: string) => {
     navigator.clipboard.writeText(
-      "https://docs.google.com/document/d/123xyz...",
+      "https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ",
     );
     setToastMsg(msg);
     setToastOpen(true);
@@ -273,8 +273,8 @@ export default function ShareWidget() {
             variant="body1"
             sx={{ color: "#444746", fontSize: "1rem", lineHeight: 1.5 }}
           >
-            This link is currently Restricted. Everyone who tries to open this
-            link will lose access unless this item is shared directly with them.
+            This link is currently <b>Restricted</b>. If you send it now, people
+            won't be able to open it.
           </Typography>
         </DialogContent>
         <DialogActions sx={{ p: 2, gap: 1 }}>
