@@ -73,7 +73,6 @@ export default function ShareWidget() {
     },
   };
 
-  // Base style for the rounded pill buttons
   const pillBtnStyle = {
     borderRadius: 50,
     textTransform: "none",
@@ -215,7 +214,6 @@ export default function ShareWidget() {
           </Box>
         </Box>
 
-        {/* Parent Widget Footer Buttons */}
         <Box
           sx={{
             p: 2,
@@ -251,16 +249,17 @@ export default function ShareWidget() {
         </Box>
       </Paper>
 
-      {/* --- Updated Warning Modal --- */}
       <Dialog
         open={showWarning}
         onClose={() => setShowWarning(false)}
-        PaperProps={{
-          sx: {
-            borderRadius: 7, // Highly rounded corners like the image
-            maxWidth: 500,
-            bgcolor: "#eff3f8", // Specific light blue-gray background
-            p: 1,
+        slotProps={{
+          paper: {
+            sx: {
+              borderRadius: 7,
+              maxWidth: 500,
+              bgcolor: "#eff3f8",
+              p: 1,
+            },
           },
         }}
       >
@@ -279,19 +278,17 @@ export default function ShareWidget() {
           </Typography>
         </DialogContent>
         <DialogActions sx={{ p: 2, gap: 1 }}>
-          {/* Cancel Style Button */}
           <Button
             onClick={handleIgnoreAndCopy}
             sx={{
               ...pillBtnStyle,
-              bgcolor: "#e3e3e3", // Light gray fill
-              color: "#1f1f1f", // Dark text
+              bgcolor: "#e3e3e3",
+              color: "#1f1f1f",
               "&:hover": { bgcolor: "#dcdcdc" },
             }}
           >
             No, copy anyway
           </Button>
-          {/* Action Style Button */}
           <Button
             onClick={handleFixAndCopy}
             variant="contained"
@@ -299,7 +296,7 @@ export default function ShareWidget() {
             autoFocus
             sx={{
               ...pillBtnStyle,
-              bgcolor: "#0b57d0", // Google Blue
+              bgcolor: "#0b57d0",
               color: "#ffffff",
             }}
           >
